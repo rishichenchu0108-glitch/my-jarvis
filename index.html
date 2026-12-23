@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Get JARVIS</title>
+<meta name="claude:search" content="Step-by-step setup guide and download page for JARVIS, a personal AI assistant app. A person picks Mac or Android, downloads the zip, and follows illustrated steps to build the app, get a free Gemini key and connect it. It has a demo to try commands, a practice drag into a terminal, a color picker and a glowing core that spins, pulses and powers up as each step is ticked off.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Oxanium:wght@400;600;700&display=swap">
+<style>
+/* A dark lab with one light source: the core. Every finished step adds light. */
+:root{color-scheme:dark;--bg:#03070f;--deep:#061327;--ink:#e3f2fb;--dim:#93aec0;--line:#17324a;--a:#35d6ff;--b:#2b7bff;--glow:#0b2a5c}
+:root[data-look=ember]{--bg:#0d0605;--deep:#1c0c07;--ink:#fdeee6;--dim:#c9a596;--line:#4a281d;--a:#ff9a5c;--b:#ff4a2b;--glow:#5c2210}
+:root[data-look=aurora]{--bg:#030b0b;--deep:#061c1a;--ink:#e6faf4;--dim:#93bbb0;--line:#17453e;--a:#4df0c0;--b:#1b9fb5;--glow:#0a4a42}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{transition:background .5s;margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oxanium,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px)}p{margin:0 0 14px}a{color:var(--a)}
+code{font:15px/1.5 ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--a) 13%,var(--bg));padding:2px 7px;border-radius:6px;overflow-wrap:anywhere}
+.in{width:min(1180px,100% - 40px);margin-inline:auto}
+button,.btn{font:600 17px/1.2 "Albert Sans",system-ui,sans-serif;min-height:52px;padding:14px 26px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--b) 12%,var(--bg));color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background .4s,transform .25s,border-color .25s,box-shadow .25s}
+button:hover,.btn:hover{border-color:var(--a);transform:translateY(-2px)}
+.main{background:var(--a);color:#02101a;border-color:var(--a)}.main:hover{box-shadow:0 8px 40px color-mix(in srgb,var(--a) 45%,transparent)}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:center;overflow:clip;background:radial-gradient(circle at 74% 50%,var(--glow),transparent 52%)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding-block:32px}
+h1{font-size:clamp(40px,6vw,72px);font-weight:700}
+.hero p{font-size:20px;color:color-mix(in srgb,var(--ink) 82%,var(--dim));max-width:34ch;margin:20px 0 28px}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+#core{width:100%;aspect-ratio:1;display:block;cursor:grab;touch-action:pan-y;border-radius:50%}#core:active{cursor:grabbing}
+.looks{display:flex;align-items:center;gap:10px;margin-top:26px;color:var(--dim);font-size:16px}
+.looks button{width:44px;min-height:44px;height:44px;padding:0;border-radius:50%;border:3px solid var(--bg);outline:2px solid var(--line);background:radial-gradient(circle,#fff,var(--c) 45%,var(--d))}.looks button[aria-pressed=true]{outline-color:var(--ink)}
+@media(max-width:800px){.hero{background:radial-gradient(circle at 50% 28%,var(--glow),transparent 60%)}.hero .in{grid-template-columns:minmax(0,1fr)}#core{order:-1;width:min(100%,340px);margin-inline:auto}}
+</style>
+<header class="hero"><div class="in"><div>
+<h1>Bring JARVIS to life</h1>
+<p>Your own AI assistant for Mac or Android. Download it, follow the steps, and start talking to it. Made by Rishi, a young app developer.</p>
+<div class="go"><a class="btn main" href="#mac">Set up on a Mac</a><a class="btn" href="#android">Set up on Android</a></div>
+<div class="looks" role="group" aria-label="Color"><span>Pick its color</span><button data-look="arc" aria-label="Blue" style="--c:#35d6ff;--d:#2b7bff"></button><button data-look="ember" aria-label="Orange" style="--c:#ff9a5c;--d:#ff4a2b"></button><button data-look="aurora" aria-label="Green" style="--c:#4df0c0;--d:#1b9fb5"></button></div>
+</div><canvas id="core" tabindex="0" role="button" aria-label="Glowing core. Press to pulse it, or drag to spin it."></canvas></div></header>
+<style>
+.guide{background:var(--deep);padding-block:clamp(48px,7vw,96px)}
+.tabs{display:flex;gap:8px;margin:26px 0 8px}
+.tabs button[aria-selected=true]{background:var(--a);color:#02101a;border-color:var(--a)}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:56px;margin-top:28px}
+.need{color:var(--dim);max-width:62ch}
+ol.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before,.steps::after{content:"";position:absolute;left:21px;top:20px;bottom:40px;width:2px;background:var(--line)}
+.steps::after{background:linear-gradient(var(--b),var(--a));bottom:auto;height:calc((100% - 60px)*var(--p,0));transition:height .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px var(--a)}
+.step{position:relative;padding:0 0 46px 68px}
+.step>button{position:absolute;left:0;top:0;z-index:1;width:44px;min-height:44px;height:44px;padding:0;border-radius:50%;background:var(--deep);border:2px solid var(--line);font-family:Oxanium,sans-serif}
+.step.on>button{background:var(--a);border-color:var(--a);color:#02101a;box-shadow:0 0 26px color-mix(in srgb,var(--a) 55%,transparent)}
+.step h3{font-size:23px;padding-top:9px;margin-bottom:10px;transition:color .4s}.step.on h3{color:var(--a)}
+.step p{max-width:62ch}.step ul{margin:0 0 14px;padding-left:20px;max-width:60ch}
+.note{color:var(--dim);font-size:16px}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.step>div{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes rise{from{transform:translateY(46px)}}}}
+.meter{position:sticky;top:32px;align-self:start;text-align:center}
+.meter svg{width:200px;overflow:visible}.meter b{font:700 40px Oxanium;fill:var(--ink)}
+.seg{fill:none;stroke:var(--line);stroke-width:12;transition:stroke .6s,filter .6s}.seg.on{stroke:var(--a);filter:drop-shadow(0 0 7px var(--a))}
+.meter p{color:var(--dim);margin:10px 0 0}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}.meter{display:none}}
+.term{background:#01040a;border:1px solid var(--line);border-radius:14px;padding:14px 18px 18px;font:15px/1.7 ui-monospace,Menlo,monospace;max-width:620px;margin:0 0 14px;overflow-x:auto}
+.term i{display:flex;gap:7px;margin-bottom:10px}.term i::before{content:"";width:48px;height:12px;background:radial-gradient(circle at 6px 6px,#35506b 5px,transparent 6px) 0 0/18px 12px}
+.term{white-space:nowrap}.term span{white-space:pre}.term .c{color:var(--a)}.caret{display:inline-block;width:9px;height:18px;background:var(--a);vertical-align:-3px;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+
+.prac{max-width:620px;margin:0 0 14px}.prac .term{margin:0;transition:border-color .2s,box-shadow .2s;min-height:92px}.prac.near .term,.prac.ok .term{border-color:var(--a);box-shadow:0 0 28px color-mix(in srgb,var(--a) 30%,transparent)}
+.file{min-height:48px;padding:9px 16px 9px 12px;margin-top:12px;font:15px ui-monospace,Menlo,monospace;cursor:grab;touch-action:none;position:relative;z-index:2;transition:none}.file:hover{transform:none}.file::before{content:"";width:20px;height:26px;border-radius:3px 9px 3px 3px;background:linear-gradient(var(--a),var(--b))}
+.file.held{cursor:grabbing;box-shadow:0 14px 36px #000a}.prac .tip{color:var(--dim);font-size:16px;margin:10px 0 0}.prac.ok .tip{color:var(--a)}
+.fake{border:1px solid var(--line);border-radius:14px;background:#050d1a;max-width:520px;padding:16px 18px;margin-bottom:14px;font-size:15px}
+.fake div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:6px 0}.fake em{font-style:normal;color:var(--dim);width:120px}
+.fake s{text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:6px 12px}.fake s.k{flex:1;letter-spacing:3px}.fake .good{color:var(--a)}
+</style>
+<style>
+.demo{padding-block:clamp(48px,7vw,96px)}.demo .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.demo p{color:var(--dim);max-width:44ch;margin-top:16px}.asks{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.asks button{min-height:46px;padding:10px 18px;font-size:16px}
+.dev{border:1px solid var(--line);border-radius:26px;background:var(--deep);padding:22px;min-height:380px;display:flex;flex-direction:column;gap:12px}
+.dev .you{align-self:flex-end;background:color-mix(in srgb,var(--b) 42%,var(--deep));padding:10px 16px;border-radius:18px 18px 4px 18px;animation:pop .35s}
+.dev .he{max-width:46ch;min-height:27px}.dev .did{border:1px solid var(--line);border-radius:10px;padding:7px 12px;color:var(--a);font-size:15px;align-self:flex-start;animation:pop .35s}
+@keyframes pop{from{transform:translateY(14px) scale(.96);opacity:0}}
+.show{margin-top:auto;min-height:150px;display:grid;place-items:center}
+.show>*{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.win{width:min(100%,340px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}.win i{display:block;height:28px;background:radial-gradient(circle at 6px 6px,var(--a) 5px,transparent 6px) 12px 8px/18px 12px no-repeat,var(--line)}.win b{display:block;padding:26px;text-align:center;font:600 20px Oxanium,sans-serif}
+.time{font:700 58px/1 Oxanium,sans-serif;font-variant-numeric:tabular-nums;color:var(--a)}
+.bars{width:min(100%,340px);display:grid;gap:10px;font-size:15px}.bars div{display:grid;grid-template-columns:80px 1fr 44px;gap:10px;align-items:center}.bars u{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--a) var(--v),var(--line) 0);animation:fill 1s}@keyframes fill{from{clip-path:inset(0 100% 0 0)}}
+.askbox{border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:center}.askbox div{display:flex;gap:10px;justify-content:center;margin-top:12px}.askbox button{min-height:44px;padding:8px 18px}
+@media(max-width:800px){.demo .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main><section class="demo"><div class="in"><div><h2>Try it before you build it</h2><p>Press a command and see how JARVIS would respond. This is a demo with prepared replies, so nothing happens on your device.</p><div class="asks" id="asks"></div></div><div class="dev" id="dev" aria-live="polite"></div></div></section>
+<section class="guide" id="guide"><div class="in">
+<h2>Follow the steps, power the core</h2>
+<div class="tabs" role="tablist"><button role="tab" id="t-mac" aria-controls="p-mac">Mac</button><button role="tab" id="t-android" aria-controls="p-android">Android</button></div>
+<div class="lay"><div>
+
+<div role="tabpanel" id="p-mac" aria-labelledby="t-mac">
+<p class="need">You need a Mac, an internet connection, about 3 GB of free space and a Google account. You don’t need to install Python or know how to code.</p>
+<ol class="steps">
+<li class="step"><div><h3>Download the Mac files</h3><p>The zip is small because the large parts download later.</p><p><a class="btn main dl" href="files/PROJECT-JARVIS.zip" download>Download for Mac</a></p><p class="note said" role="status"></p></div></li>
+<li class="step"><div><h3>Unzip it</h3><p>Open your Downloads folder and double-click <code>PROJECT-JARVIS.zip</code>. A folder with the same name appears next to it.</p></div></li>
+<li class="step"><div><h3>Open Terminal</h3><p>Press Command and Space together, type <code>Terminal</code> and press Return.</p></div></li>
+<li class="step"><div><h3>Build the app with one command</h3><p>Type <code>bash</code> and a space. Drag <code>build_app.sh</code> from the folder into the Terminal window, then press Return.</p>
+<div class="prac" data-path="~/Downloads/PROJECT-JARVIS/build_app.sh"><div class="term"><i></i><span class="c">$ </span><span class="ty">bash </span><b class="caret"></b></div><button class="file" aria-label="Drop build_app.sh into the practice Terminal">build_app.sh</button><p class="tip" role="status">Practice here: drag the file into the window above.</p></div>
+<p>It downloads what it needs, tests itself and builds JARVIS. Leave it running until it says <code>Done</code>. JARVIS then opens by itself.</p><p class="note">Next time, open it from the Applications folder inside your home folder, or search for JARVIS with Command and Space.</p></div></li>
+<li class="step"><div><h3>Get a free Gemini key</h3><p>Go to <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, sign in with Google, accept the terms and copy your API key. If there isn’t one yet, press Create API key.</p><p class="note">Google requires you to be 18 or older to use a Gemini key. Treat it like a password: don’t post it or send it to anyone.</p></div></li>
+<li class="step"><div><h3>Connect the key</h3><p>In JARVIS, open Settings, then the AI tab. Paste the key, press Save key, then press Load list.</p>
+<div class="fake" aria-hidden="true"><div><em>Provider</em><s>Google Gemini</s></div><div><em>Gemini key</em><s class="k">••••••••••</s><s>Save key</s></div><div><em></em><span class="good">Connected.</span></div></div>
+<p>When it says Connected, press Save. Keep the model <code>gemini-3.5-flash</code>, which has a free tier.</p></div></li>
+<li class="step"><div><h3>Say hello</h3><p>Type a message, or press Speak and allow the microphone. The first time you speak, it downloads a speech model of about 150 MB.</p><ul><li>“Open Safari”</li><li>“How is my Mac doing?”</li><li>“Remember that I prefer metric units”</li></ul></div></li>
+</ol></div>
+
+<div role="tabpanel" id="p-android" aria-labelledby="t-android" hidden>
+<p class="need">You need a phone with Android 8 or newer and a Google account. To build the app you also need a Mac or Linux computer with about 1 GB of free space. If someone gives you a finished <code>JARVIS.apk</code>, start at step 4.</p>
+<ol class="steps">
+<li class="step"><div><h3>Download the Android files</h3><p>Do this on your computer.</p><p><a class="btn main dl" href="files/JARVIS-ANDROID.zip" download>Download for Android</a> <a class="btn" id="apk" href="files/JARVIS.apk" download hidden>Get the finished app</a></p><p class="note said" role="status"></p></div></li>
+<li class="step"><div><h3>Unzip it and open Terminal</h3><p>Double-click <code>JARVIS-ANDROID.zip</code>. On a Mac, press Command and Space together, type <code>Terminal</code> and press Return.</p></div></li>
+<li class="step"><div><h3>Build the app with one command</h3><p>Type <code>bash</code> and a space. Drag <code>build_apk.sh</code> from the folder into the Terminal window, then press Return.</p>
+<div class="prac" data-path="~/Downloads/JARVIS-ANDROID/build_apk.sh"><div class="term"><i></i><span class="c">$ </span><span class="ty">bash </span><b class="caret"></b></div><button class="file" aria-label="Drop build_apk.sh into the practice Terminal">build_apk.sh</button><p class="tip" role="status">Practice here: drag the file into the window above.</p></div>
+<p>When Google shows its licence, type <code>y</code> and press Return. When it says <code>Done</code>, the folder contains <code>JARVIS.apk</code>.</p></div></li>
+<li class="step"><div><h3>Send it to your phone</h3><p>Upload <code>JARVIS.apk</code> to Google Drive, or copy it with a USB cable. Then tap the file on your phone.</p></div></li>
+<li class="step"><div><h3>Allow the install</h3><p>Android asks whether this source may install apps. Allow it, go back and press Install.</p><p class="note">You may see a warning about an unknown developer, because the app isn’t from the Play Store. Only install a copy you built or got from someone you trust. You can turn the permission off again afterwards.</p></div></li>
+<li class="step"><div><h3>Get a free Gemini key</h3><p>On your phone, open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, sign in with Google, accept the terms and copy your API key. If there isn’t one yet, press Create API key.</p><p class="note">Google requires you to be 18 or older to use a Gemini key. Treat it like a password: don’t post it or send it to anyone.</p></div></li>
+<li class="step"><div><h3>Connect the key and say hello</h3><p>Open JARVIS, tap the menu, then Settings, and paste the key. Close Settings and try one of these:</p><ul><li>“Set a five minute timer called tea”</li><li>“Open WhatsApp”</li><li>“How is my phone doing?”</li></ul><p class="note">The first time you tap the microphone, allow access.</p></div></li>
+</ol></div>
+</div>
+<aside class="meter" aria-live="polite"><svg viewBox="0 0 200 200" aria-hidden="true"><g id="segs"></g><text x="100" y="114" text-anchor="middle" id="pct" style="font:700 40px Oxanium,sans-serif;fill:var(--ink)">0%</text></svg><p id="msg"></p><button id="reset" hidden style="margin-top:14px">Start again</button></aside>
+</div></div></section>
+<style>
+.help{padding-block:clamp(48px,7vw,96px)}.help .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:18px;list-style-position:outside}summary:hover{color:var(--a)}
+details p{color:color-mix(in srgb,var(--ink) 82%,var(--dim));padding-bottom:4px}.help h2{font-size:clamp(26px,3vw,34px);margin-bottom:18px}
+.safe p{color:color-mix(in srgb,var(--ink) 82%,var(--dim))}
+#by{font:600 24px Oxanium,sans-serif;color:var(--ink);margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:15px}
+@media(max-width:800px){.help .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="help"><div class="in"><div><h2>If something goes wrong</h2>
+<details><summary>I double-clicked the zip and nothing opened</summary><p>The zip holds the building blocks, not a finished app. Unzip it, then do the Terminal step.</p></details>
+<details><summary>Terminal says “No such file or directory”</summary><p>Type <code>bash</code>, then a space, and drag the script in from the unzipped folder again. Don’t type the path yourself.</p></details>
+<details><summary>The build stopped with an error</summary><p>Check your internet connection and free space, then run the same command again. It carries on from what it already downloaded.</p></details>
+<details><summary>I can’t see Gemini in Settings</summary><p>You have an older copy. Delete the old folder, download the zip again from this page and build it once more.</p></details>
+<details><summary>It says the key was rejected</summary><p>Copy the whole key again, with no spaces before or after it. If it still fails, create a new key.</p></details>
+<details><summary>It says the limit was reached</summary><p>The free tier only allows a certain amount of use. Wait a while and try again.</p></details>
+<details><summary>It can’t hear me</summary><p>On a Mac, open System Settings, Privacy &amp; Security, Microphone, and allow JARVIS. On Android, open Settings, Apps, JARVIS, Permissions. Then restart JARVIS.</p></details>
+</div><div class="safe"><h2>What it does with your data</h2>
+<p>Your messages go to Google Gemini to be answered. On the free tier, Google may use them to improve its products, so leave out anything private.</p>
+<p>Your key is stored in the Mac’s Keychain or encrypted on your phone. Conversations and memories stay on your device.</p>
+<p>JARVIS asks before it saves a memory. On a Mac, terminal commands are off by default, and it asks before every one.</p>
+<p>You run a script from this page on your computer. It’s plain text, so you can open it and read it first.</p></div></div></section></main>
+<footer><div class="in"><p id="by">Made by Rishi, a young app developer</p>A personal fan project. Not connected with Marvel, Google or Apple.</div></footer>
+<script type="module">
+{
+const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)');
+let done={mac:[],android:[]},tab='mac',power=0;
+try{const s=JSON.parse(localStorage.getItem('jarvis-setup')||'{}');for(const k in done)if(Array.isArray(s[k]))done[k]=s[k].filter(Number.isInteger)}catch{}
+const panels={mac:$('p-mac'),android:$('p-android')};
+for(const k in panels)all('.step',panels[k]).forEach((li,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{done[k]=done[k].includes(i)?done[k].filter(x=>x!==i):[...done[k],i];render();if(done[k].includes(i)){burst(b);shock();if(power===1)all('.step>button',panels[k]).forEach((x,j)=>setTimeout(()=>burst(x),j*90))}};li.prepend(b)});
+function render(){const steps=all('.step',panels[tab]),n=steps.length,d=done[tab].filter(i=>i<n).length;
+for(const k in panels){panels[k].hidden=k!==tab;$('t-'+k).setAttribute('aria-selected',k===tab);$('t-'+k).tabIndex=k===tab?0:-1;const m=all('.step',panels[k]);m.forEach((li,i)=>{const on=done[k].includes(i);li.classList.toggle('on',on);const b=li.firstChild;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',`Step ${i+1}: ${li.querySelector('h3').textContent}. ${on?'Done':'Mark as done'}`);b.textContent=on?'✓':i+1});let run=0;while(done[k].includes(run))run++;panels[k].querySelector('.steps').style.setProperty('--p',Math.min(1,run/(m.length-1)))}
+power=d/n;$('pct').textContent=Math.round(power*100)+'%';$('msg').textContent=d===0?'Tap a step’s number when you finish it.':d===n?'JARVIS is online.':`${n-d} ${n-d===1?'step':'steps'} to go`;$('reset').hidden=!d;
+const g=2*Math.PI/n;$('segs').innerHTML=steps.map((_,i)=>{const a=i*g-Math.PI/2+.05,b=a+g-.1,p=t=>`${(100+86*Math.cos(t)).toFixed(1)} ${(100+86*Math.sin(t)).toFixed(1)}`;return`<path class="seg${done[tab].includes(i)?' on':''}" d="M${p(a)}A86 86 0 0 1 ${p(b)}"/>`}).join('');
+try{localStorage.setItem('jarvis-setup',JSON.stringify(done))}catch{}if(calm.matches)draw(0)}
+$('reset').onclick=()=>{done[tab]=[];render()};
+const pick=(k,go)=>{tab=k;render();if(go)$('guide').scrollIntoView()};
+for(const k in panels){$('t-'+k).onclick=()=>pick(k);$('t-'+k).onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){pick(k==='mac'?'android':'mac');$('t-'+tab).focus()}}}
+all('.go a').forEach(a=>a.onclick=e=>{e.preventDefault();pick(a.hash.slice(1),true)});
+const fromHash=()=>{const k=location.hash.slice(1);if(k in panels)pick(k,true)};addEventListener('hashchange',fromHash);
+
+/* practice: drag the script into the window, as in the real step */
+all('.prac').forEach(p=>{const f=p.querySelector('.file'),t=p.querySelector('.ty'),tip=p.querySelector('.tip'),term=p.querySelector('.term');let from=null,moved=false;
+const hit=e=>{const r=term.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom},home=()=>{from=null;f.classList.remove('held');p.classList.remove('near');f.style.transform=''};
+const drop=()=>{if(p.classList.contains('ok')){p.classList.remove('ok');t.textContent='bash ';tip.textContent='Practice here: drag the file into the window above.';return}p.classList.add('ok');t.textContent='bash '+p.dataset.path;tip.textContent='That’s it. In the real Terminal, press Return next. Press the file to practice again.';burst(term)};
+f.onpointerdown=e=>{from=[e.clientX,e.clientY];moved=false;f.setPointerCapture(e.pointerId);f.classList.add('held')};
+f.onpointermove=e=>{if(!from)return;const x=e.clientX-from[0],y=e.clientY-from[1];if(Math.hypot(x,y)>6)moved=true;f.style.transform=`translate(${x}px,${y}px) rotate(${Math.max(-6,Math.min(6,x/30))}deg)`;p.classList.toggle('near',hit(e))};
+f.onpointerup=e=>{const got=moved&&hit(e);home();if(got&&!p.classList.contains('ok'))drop()};f.onpointercancel=home;f.onclick=()=>{if(!moved)drop();moved=false}});
+
+/* sparks */
+function burst(node){if(calm.matches)return;const r=node.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;for(let i=0;i<18;i++){const d=document.createElement('i'),a=i/18*6.283,l=50+(i*29%60);d.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:7px;height:7px;border-radius:50%;background:${i%3?'var(--a)':'#fff'};pointer-events:none;z-index:9`;document.body.append(d);d.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(${Math.cos(a)*l}px,${Math.sin(a)*l}px) scale(0)`}],{duration:750,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>d.remove()}}
+
+/* color */
+function look(k){document.documentElement.dataset.look=k;all('.looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===k));const c=getComputedStyle(document.documentElement);A=c.getPropertyValue('--a').trim();B=c.getPropertyValue('--b').trim();try{localStorage.setItem('jarvis-look',k)}catch{}if(calm.matches)draw(0)}
+
+all('.looks button').forEach(b=>b.onclick=()=>{look(b.dataset.look);burst(b);shock()});
+
+/* demo */
+const DEMO=[['Open Safari','Opened Safari','Right away. Safari is open.',()=>'<div class="win"><i></i><b>Safari</b></div>'],
+['Set a 10 second timer','Asked the Clock app to start a timer','Ten seconds, starting now. I shall try not to count aloud.',()=>'<div class="time" id="time">10</div>'],
+['How is my Mac doing?','Read system information','All quiet. Battery at 81 percent and plenty of storage left.',()=>'<div class="bars">'+[['Battery',81],['Memory',46],['Storage',38]].map(([n,v])=>`<div><span>${n}</span><u style="--v:${v}%"></u><span>${v}%</span></div>`).join('')+'</div>'],
+['Remember I like tea','','I can keep that in mind. May I save it?',()=>'<div class="askbox">Save to memory: likes tea<div><button data-a="no">Don’t allow</button><button class="main" data-a="yes">Allow once</button></div></div>'],
+['Tell me a joke','','I would tell you a joke about the cloud, but it might go over your head.',()=>'']];
+let run=0,tick=0;
+function play([q,did,say,show]){const id=++run,d=$('dev');clearInterval(tick);d.innerHTML=`<div class="you">${q}</div>${did?`<div class="did">${did}</div>`:''}<div class="he"></div><div class="show">${show()}</div>`;shock();const h=d.querySelector('.he');
+if(calm.matches)h.textContent=say;else{let i=0;const w=setInterval(()=>{if(id!==run)return clearInterval(w);h.textContent=say.slice(0,++i);if(i>=say.length)clearInterval(w)},22)}
+const t=$('time');if(t){let n=10;tick=setInterval(()=>{t.textContent=--n;if(!n){clearInterval(tick);t.textContent='Done';burst(t)}},1000)}
+all('[data-a]',d).forEach(b=>b.onclick=()=>{++run;h.textContent=b.dataset.a==='yes'?'Noted. Tea it is.':'Understood. I haven’t saved it.';d.querySelector('.show').innerHTML=''})}
+DEMO.forEach(x=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>play(x);$('asks').append(b)});
+
+/* Inside Claude a page can't start a download itself, so it hands the file to Claude's own save dialog. */
+const embedded=!!window.claude?.use,dl=embedded?window.claude.use('downloads').catch(()=>null):null;
+all('.dl,#apk').forEach(a=>a.addEventListener('click',async e=>{const said=a.closest('.step').querySelector('.said'),name=a.getAttribute('href').split('/').pop();if(!embedded){said.textContent='Your download has started. Look in your Downloads folder.';return}
+e.preventDefault();said.textContent='Getting the file ready…';const d=await dl;if(!d){said.textContent='Downloads aren’t available in this view. Sign in to Claude as the page’s owner, or use the hosted copy of this site.';return}
+try{const r=await fetch(a.getAttribute('href'));if(!r.ok)throw{code:'missing'};await d.save({filename:name,data:await r.blob()});said.textContent='Saved. Look in your Downloads folder.'}catch(x){said.textContent=x?.code==='declined'?'The download was cancelled. Press the button to try again.':'The download didn’t work. Please try again.'}}));
+if(!embedded&&location.protocol.startsWith('http'))fetch('files/JARVIS.apk',{method:'HEAD'}).then(r=>{$('apk').hidden=!r.ok}).catch(()=>{});
+
+/* the core */
+const cv=$('core'),cx=cv.getContext('2d');let S=0,e=.35,last=0,ph=0,mx=0,my=0,vis=true,A='#35d6ff',B='#2b7bff',spin=0,grab=null,waves=[],kick=0;
+function shock(){if(calm.matches)return;waves.push(performance.now());if(waves.length>5)waves.shift();kick=.5}
+cv.onpointerdown=v=>{grab=[ang(v),0];cv.setPointerCapture(v.pointerId)};const ang=v=>{const r=cv.getBoundingClientRect();return Math.atan2(v.clientY-r.top-r.height/2,v.clientX-r.left-r.width/2)};
+cv.onpointermove=v=>{if(!grab)return;let d=ang(v)-grab[0];if(d>Math.PI)d-=6.283;if(d<-Math.PI)d+=6.283;grab=[ang(v),grab[1]+Math.abs(d)];ph+=d;spin=d*30;if(calm.matches)draw(0)};
+cv.onpointerup=()=>{if(grab&&grab[1]<.05)shock();grab=null};cv.onpointercancel=()=>{grab=null};cv.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();shock()}};
+const size=new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);S=cv.clientWidth;cv.width=cv.height=S*d;cx.setTransform(d,0,0,d,0,0);draw(0)});size.observe(cv);
+const watch=new IntersectionObserver(x=>{vis=x[0].isIntersecting;if(vis&&!calm.matches)requestAnimationFrame(loop)});watch.observe(cv);
+addEventListener('pointermove',v=>{mx=v.clientX/innerWidth-.5;my=v.clientY/innerHeight-.5},{passive:true});
+const dust=Array.from({length:46},(_,i)=>({a:i*2.4,r:.5+(i*37%50)/100,s:.05+(i%7)/60}));
+function draw(t){if(S<20)return;const R=S*.41,beat=calm.matches?0:Math.sin(t/900);cx.clearRect(0,0,S,S);cx.save();cx.translate(S/2,S/2);
+const glow=(r,stops,al)=>{const g=cx.createRadialGradient(0,0,0,0,0,r);stops.forEach(([p,c])=>g.addColorStop(p,c));cx.globalAlpha=al;cx.fillStyle=g;cx.beginPath();cx.arc(0,0,r,0,7);cx.fill()},arc=(r,a,b,w,al,c)=>{cx.globalAlpha=al;cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.arc(0,0,r,a,b);cx.stroke()},at=(k,f)=>{cx.save();cx.translate(mx*k,my*k);f();cx.restore()};
+at(6,()=>{glow(R*1.15,[[0,A],[.3,B],[1,'transparent']],.2+.3*e+.03*beat);dust.forEach(p=>{const a=p.a+ph*p.s*4,r=R*p.r*1.12;cx.globalAlpha=.25+.5*e*Math.abs(Math.sin(p.a+t/1400));cx.fillStyle=A;cx.beginPath();cx.arc(Math.cos(a)*r,Math.sin(a)*r,1.5,0,7);cx.fill()})});
+at(14,()=>{for(let i=0;i<90;i++){const a=i/90*Math.PI*2+ph*.1,big=i%10===0;cx.globalAlpha=big?.8:.28;cx.strokeStyle=A;cx.lineWidth=big?2:1;cx.beginPath();cx.moveTo(Math.cos(a)*R,Math.sin(a)*R);cx.lineTo(Math.cos(a)*R*(big?.94:.97),Math.sin(a)*R*(big?.94:.97));cx.stroke()}for(let i=0;i<3;i++)arc(R*.88,ph+i*2.094,ph+i*2.094+.6+.9*e,R*.022,.95,A)});
+at(24,()=>{for(let i=0;i<5;i++)arc(R*.74,-ph*1.4+i*1.257,-ph*1.4+i*1.257+.85,R*.055,.3+.6*e,B);for(let i=0;i<64;i++){const a=i/64*Math.PI*2,h=R*(.02+(.04+.08*e)*Math.abs(Math.sin(i*1.7+t/420)*Math.sin(i*.6-t/600)));cx.globalAlpha=.4+.5*e;cx.strokeStyle=A;cx.lineWidth=Math.max(1.5,R*.012);cx.beginPath();cx.moveTo(Math.cos(a)*R*.5,Math.sin(a)*R*.5);cx.lineTo(Math.cos(a)*(R*.5+h),Math.sin(a)*(R*.5+h));cx.stroke()}});
+at(34,()=>{arc(R*.45,0,7,2,.8,A);arc(R*.36,ph*2.2,ph*2.2+4.2,R*.02,.95,A);glow(R*(.4+.12*e+.02*beat+.1*kick),[[0,'#fff'],[.3,A],[1,'transparent']],Math.min(1,.55+.45*e))});waves=waves.filter(w=>t-w<1100);waves.forEach(w=>{const q=(t-w)/1100;if(q>=0)arc(R*(.4+.8*(1-(1-q)**3)),0,7,5*(1-q)+.5,1-q,A)});cx.restore()}
+function loop(t){if(!vis)return;const dt=Math.min((t-last)/1000,.05);last=t;e+=(.35+.65*power-e)*Math.min(1,dt*2);ph+=dt*(.2+.7*e+(grab?0:spin));spin*=Math.exp(-dt*1.8);kick*=Math.exp(-dt*4);draw(t);requestAnimationFrame(loop)}
+let first='arc';try{first=localStorage.getItem('jarvis-look')||first}catch{}look(['arc','ember','aurora'].includes(first)?first:'arc');render();play(DEMO[0]);fromHash();
+}
+</script></body></html>
